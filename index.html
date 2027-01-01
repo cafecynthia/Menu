@@ -4,10 +4,15 @@
   <script>
 (function () {
   const table = new URLSearchParams(window.location.search).get('table');
+
   if (table && /^\d+$/.test(table)) {
-    window.location.replace(
-      'https://cafecynthia.cafecynthiahyd.workers.dev/?table=' + table
-    );
+    const tableNumber = parseInt(table, 10);
+
+    if (tableNumber >= 1 && tableNumber <= 15) {
+      window.location.replace(
+        'https://cafecynthia.cafecynthiahyd.workers.dev/?table=' + tableNumber
+      );
+    }
   }
 })();
 </script>
